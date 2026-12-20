@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FootActu Pro – L’actualité football</title>
+<meta name="claude:search" content="Page d’accueil d’un site d’actualité football nommé FootActu Pro. On y trouve les articles à la une, les derniers scores, un classement, les transferts, le calendrier des matchs et une inscription à la newsletter. Style sombre et sportif, vert et or, similaire à un portail d’information sportive.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f7f4;--card:#fff;--text:#12201a;--muted:#5b6b62;--accent:#0e9f5a;--gold:#e0a800;--line:#dfe6e1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1511;--card:#14221b;--text:#eaf3ee;--muted:#9bb0a4;--accent:#2ecc82;--gold:#f2c230;--line:#223529;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1511;--card:#14221b;--text:#eaf3ee;--muted:#9bb0a4;--accent:#2ecc82;--gold:#f2c230;--line:#223529;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.4rem;letter-spacing:-.5px}
+.logo b{color:var(--accent)}.logo span{background:var(--gold);color:#1a1400;font-size:.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
+nav{display:flex;gap:16px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+nav a:hover{color:var(--accent)}
+.hero{margin:20px 0;border-radius:16px;padding:32px 24px;color:#fff;background:linear-gradient(135deg,#0b6b3d,#0e9f5a 60%,#e0a800)}
+.hero small{text-transform:uppercase;letter-spacing:1px;font-weight:700;opacity:.9}
+.hero h1{margin:8px 0;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.15}
+.hero p{margin:0;max-width:560px;opacity:.95}
+h2{font-size:1.2rem;margin:28px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tag{font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase}
+.card h3{margin:6px 0;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.match{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.match:last-child{border:0}
+.score{font-weight:800;background:var(--bg);padding:2px 10px;border-radius:6px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+td.n{font-weight:800;color:var(--accent)}
+.nl{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:200px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+button{padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:#04140b;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+#msg{margin:8px 0 0;color:var(--accent);font-weight:600}
+.note{font-size:.8rem;color:var(--muted);margin-top:8px}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tr:last-of-type{border:0}
+.st{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.st.ok{background:var(--accent);color:#04140b}.st.rum{background:var(--gold);color:#1a1400}.st.pr{background:var(--line);color:var(--text)}
+.fx{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.fx:last-of-type{border:0}
+.dt{min-width:64px;text-align:center;font-weight:800;line-height:1.1}
+.dt small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;text-transform:uppercase}
+.fx .vs{flex:1}
+footer{margin-top:36px;padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="logo">Foot<b>Actu</b><span>PRO</span></div>
+<nav><a href="#une">À la une</a><a href="#scores">Scores</a><a href="#classement">Classement</a><a href="#transferts">Transferts</a><a href="#calendrier">Calendrier</a><a href="#newsletter">Newsletter</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<small>Édition du jour</small>
+<h1>Toute l’actualité football, en temps réel.</h1>
+<p>Résultats, transferts, analyses et classements : l’essentiel du ballon rond, rédigé pour les passionnés.</p>
+</section>
+
+<h2 id="une">À la une</h2>
+<div class="grid">
+<article class="card"><div class="tag">Transferts</div><h3>Le mercato d’hiver s’annonce animé</h3><p>Les clubs préparent leurs offensives avant l’ouverture de la fenêtre de janvier.</p></article>
+<article class="card"><div class="tag">Analyse</div><h3>Pressing haut : la tendance tactique de la saison</h3><p>Comment les entraîneurs repensent la récupération du ballon dans le camp adverse.</p></article>
+<article class="card"><div class="tag">Compétitions</div><h3>Coupes européennes : les enjeux de la reprise</h3><p>Ce qu’il faut surveiller avant les prochains tours à élimination directe.</p></article>
+</div>
+
+<div class="two">
+<section id="scores"><h2>Derniers scores</h2>
+<div class="card">
+<div class="match"><span>Équipe A</span><span class="score">2 – 1</span><span>Équipe B</span></div>
+<div class="match"><span>Équipe C</span><span class="score">0 – 0</span><span>Équipe D</span></div>
+<div class="match"><span>Équipe E</span><span class="score">3 – 2</span><span>Équipe F</span></div>
+<p class="note">Données d’exemple à remplacer par un flux de résultats.</p>
+</div></section>
+
+<section id="classement"><h2>Classement</h2>
+<div class="card tbl"><table>
+<thead><tr><th>#</th><th>Équipe</th><th>J</th><th>Diff.</th><th>Pts</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>Équipe A</td><td>17</td><td>+18</td><td><b>40</b></td></tr>
+<tr><td class="n">2</td><td>Équipe C</td><td>17</td><td>+12</td><td><b>37</b></td></tr>
+<tr><td class="n">3</td><td>Équipe E</td><td>17</td><td>+9</td><td><b>33</b></td></tr>
+<tr><td class="n">4</td><td>Équipe B</td><td>17</td><td>+4</td><td><b>30</b></td></tr>
+</tbody></table>
+<p class="note">Classement d’exemple.</p></div></section>
+</div>
+
+<div class="two">
+<section id="transferts"><h2>Transferts</h2>
+<div class="card">
+<div class="tr"><div><b>Joueur 1</b><br><small style="color:var(--muted)">Équipe A → Équipe C</small></div><span class="st ok">Officiel</span></div>
+<div class="tr"><div><b>Joueur 2</b><br><small style="color:var(--muted)">Équipe B → Équipe E</small></div><span class="st rum">Rumeur</span></div>
+<div class="tr"><div><b>Joueur 3</b><br><small style="color:var(--muted)">Équipe D → Équipe A</small></div><span class="st pr">En discussion</span></div>
+<p class="note">Transferts d’exemple, à remplacer par vos informations.</p>
+</div></section>
+
+<section id="calendrier"><h2>Calendrier</h2>
+<div class="card">
+<div class="fx"><div class="dt">Sam.<small>J. 18</small></div><div class="vs">Équipe A – Équipe D</div><span class="st pr">21:00</span></div>
+<div class="fx"><div class="dt">Dim.<small>J. 18</small></div><div class="vs">Équipe C – Équipe B</div><span class="st pr">17:00</span></div>
+<div class="fx"><div class="dt">Dim.<small>J. 18</small></div><div class="vs">Équipe E – Équipe F</div><span class="st pr">20:45</span></div>
+<p class="note">Matchs d’exemple, sans dates réelles.</p>
+</div></section>
+</div>
+
+<h2 id="newsletter">Newsletter</h2>
+<div class="card">
+<p style="margin-bottom:10px">Recevez le résumé football du jour dans votre boîte mail.</p>
+<div class="nl"><input id="em" type="email" placeholder="votre@email.fr" aria-label="Adresse e-mail"><button id="go" type="button">S’inscrire</button></div>
+<p id="msg" aria-live="polite"></p>
+</div>
+</main>
+<footer><div class="wrap">© 2026 FootActu Pro · Tous droits réservés</div></footer>
+<script>
+document.getElementById('go').addEventListener('click',function(){
+var v=document.getElementById('em').value.trim(),m=document.getElementById('msg');
+m.textContent=/^\S+@\S+\.\S+$/.test(v)?'Merci ! Votre inscription est prise en compte (démo).':'Merci de saisir une adresse e-mail valide.';
+});
+</script>
+</body>
+</html>
